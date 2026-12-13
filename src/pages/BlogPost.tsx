@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import { Button } from "@/components/ui/button";
 import BlogPostCard from "@/components/home/BlogPostCard";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
@@ -7,6 +8,24 @@ import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? getBlogPostBySlug(slug) : undefined;
+
+  useSeo(
+    post
+      ? {
+          title: post.frontmatter.title,
+          description: post.frontmatter.excerpt || `${post.frontmatter.title}, from the IYES blog.`,
+          path: `/blog/${post.slug}`,
+          image: post.frontmatter.image,
+          imageAlt: post.frontmatter.title,
+          type: "article",
+        }
+      : {
+          title: "Blog Post Not Found",
+          description: "The article you are looking for might have been moved or renamed. Browse more stories on the IYES blog.",
+          path: `/blog/${slug ?? ""}`,
+          noIndex: true,
+        }
+  );
   const relatedPosts = getAllBlogPosts()
     .filter(
       (related) =>

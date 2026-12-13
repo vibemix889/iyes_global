@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import { Button } from "@/components/ui/button";
 import CountdownTimer from "@/components/home/CountdownTimer";
 import SpeakerCard, { Speaker } from "@/components/home/SpeakerCard";
@@ -9,6 +10,12 @@ import { ArrowRight } from "lucide-react";
 import { getAllBlogPosts } from "@/lib/blog";
 
 const Index = () => {
+  useSeo({
+    description:
+      "IYES 2027, The Difference Maker: Monday 8th to Friday 12th March 2027 at the UPSA Auditorium, Accra. Ghana's International Youth Empowerment Summit, empowering young people since 2015.",
+    path: "/",
+  });
+
   const featuredSpeakers: Speaker[] = [
     {
       id: 1,
@@ -62,7 +69,7 @@ const Index = () => {
         {/* Blurred, tinted copy of the hero art as a see-through backdrop */}
         <div className="absolute inset-0 z-0" aria-hidden="true">
           <img
-            src="images/iyes-2027-hero.webp"
+            src="/images/iyes-2027-hero-new.webp"
             alt=""
             className="w-full h-full object-cover scale-125 blur-3xl opacity-60"
           />
@@ -106,12 +113,12 @@ const Index = () => {
 
         <div className="container mx-auto px-4 relative z-10 pt-8 pb-10 md:pt-12 md:pb-14 text-center">
           <img
-            src="images/iyes-2027-hero.webp"
-            alt="IYES 2027 - International Youth Empowerment Summit, Tuesday March 9th to 12th, 2027"
+            src="/images/iyes-2027-hero-new.webp"
+            alt="IYES 2027: The Difference Maker. International Youth Empowerment Summit, Monday 8th to Friday 12th March 2027 at the UPSA Auditorium, Accra, Ghana"
             className="w-full max-w-6xl mx-auto h-auto rounded-xl md:rounded-2xl shadow-2xl ring-1 ring-[#e8b230]/40"
           />
           <p className="font-countdown text-2xl md:text-4xl text-white tracking-[0.12em] uppercase mt-8 mb-5 [text-shadow:0_2px_16px_rgba(232,178,48,0.35)]">
-            Countdown to IYES 2027 &middot; Tuesday, March 9th &ndash; 12th, 2027
+            Countdown to IYES 2027 &middot; Monday, March 8th &ndash; Friday, March 12th, 2027
           </p>
           <CountdownTimer />
           <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">

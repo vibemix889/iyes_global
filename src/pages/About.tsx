@@ -1,9 +1,17 @@
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const About = () => {
+  useSeo({
+    title: "About Us",
+    description:
+      "Learn about the International Youth Empowerment Summit (IYES): our vision, mission, core values and the story of how we have empowered young people in Ghana and beyond since 2015.",
+    path: "/about",
+  });
+
   const milestones = [
     {
       year: "2010",

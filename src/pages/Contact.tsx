@@ -1,10 +1,18 @@
 
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
 import { Mail, Phone, MapPin } from "lucide-react";
 
 const Contact = () => {
+  useSeo({
+    title: "Contact Us",
+    description:
+      "Get in touch with the IYES team about registration, sponsorship, partnerships or volunteering for IYES 2027, 8th to 12th March 2027 at the UPSA Auditorium, Accra.",
+    path: "/contact",
+  });
+
   return (
     <Layout>
       <PageHeader
@@ -93,7 +101,7 @@ const Contact = () => {
             {[
               {
                 question: "When is the next IYES event?",
-                answer: "The next IYES event is scheduled for March 9-12, 2027. Registration is already open on our website."
+                answer: "The next IYES event, IYES 2027, is scheduled for Monday 8th to Friday 12th March 2027 at the UPSA Auditorium in Accra, Ghana. Registration is already open on our website."
               },
               {
                 question: "How can I register for IYES?",

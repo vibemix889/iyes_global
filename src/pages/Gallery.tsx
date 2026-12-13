@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,6 +20,13 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 
 const Gallery = () => {
+  useSeo({
+    title: "Gallery",
+    description:
+      "Photos and videos from past International Youth Empowerment Summits. Relive the worship, teaching and moments that have shaped thousands of young lives at IYES.",
+    path: "/gallery",
+  });
+
   const [activeTab, setActiveTab] = useState<string>(ALL_TAB);
   const [activeDay, setActiveDay] = useState<string>(ALL_DAYS);
   const [videoOpen, setVideoOpen] = useState(false);
