@@ -1,4 +1,5 @@
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import TestimonialCard, { Testimonial } from "@/components/testimonies/TestimonialCard";
 import { useState } from "react";
@@ -13,6 +14,13 @@ interface VideoTestimonial {
 }
 
 const Testimonies = () => {
+  useSeo({
+    title: "Testimonies",
+    description:
+      "Real stories from young people whose lives, careers and faith were transformed at the International Youth Empowerment Summit (IYES).",
+    path: "/testimonies",
+  });
+
   const [videoOpen, setVideoOpen] = useState(false);
   const [currentVideoSrc, setCurrentVideoSrc] = useState<string | null>(null);
 

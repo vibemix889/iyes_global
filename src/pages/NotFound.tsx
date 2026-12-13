@@ -1,9 +1,18 @@
 
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import { Button } from "@/components/ui/button";
 
 const NotFound = () => {
+  const location = useLocation();
+  useSeo({
+    title: "Page Not Found",
+    description: "The page you are looking for could not be found. Explore the International Youth Empowerment Summit (IYES) website.",
+    path: location.pathname,
+    noIndex: true,
+  });
+
   return (
     <Layout>
       <div className="min-h-[70vh] flex items-center justify-center">

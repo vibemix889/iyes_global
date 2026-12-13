@@ -19,8 +19,8 @@ const getTimeLeft = (targetDate: number): TimeLeft => {
 };
 
 const CountdownTimer = () => {
-  // Set this to your next event date
-  const targetDate = new Date("March 9, 2027 09:00:00").getTime();
+  // IYES 2027 opens Monday 8th March 2027, 9:00 AM Ghana time (GMT, no daylight saving)
+  const targetDate = new Date("2027-03-08T09:00:00Z").getTime();
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => getTimeLeft(targetDate));
 
   useEffect(() => {

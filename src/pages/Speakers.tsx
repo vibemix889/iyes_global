@@ -1,10 +1,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import SpeakerCard, { Speaker } from "@/components/home/SpeakerCard";
 
 const Speakers = () => {
+  useSeo({
+    title: "Speakers",
+    description:
+      "Meet the pastors, entrepreneurs, leaders and change-makers who speak at IYES, sharing wisdom on faith, purpose, leadership and success with young people across Africa.",
+    path: "/speakers",
+  });
+
   const [filterYear, setFilterYear] = useState<string>("all");
   const [filterCategory, setFilterCategory] = useState<string>("all");
   

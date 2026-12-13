@@ -1,12 +1,20 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
+import { useSeo } from "@/hooks/use-seo";
 import PageHeader from "@/components/ui/PageHeader";
 import BlogPostCard from "@/components/home/BlogPostCard";
 import { Button } from "@/components/ui/button";
 import { getAllBlogPosts, getBlogCategories } from "@/lib/blog";
 
 const Blog = () => {
+  useSeo({
+    title: "Blog",
+    description:
+      "Articles, event recaps and insights from IYES on faith, purpose, leadership, entrepreneurship and youth empowerment in Africa.",
+    path: "/blog",
+  });
+
   const [activeCategory, setActiveCategory] = useState<string>("all");
   
   const blogPosts = useMemo(() => getAllBlogPosts(), []);
